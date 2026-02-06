@@ -1,0 +1,8 @@
+{
+  "import": [
+    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
+    { "path": "mizchi/wasi/gen/interface/wasi/io/streams", "alias": "streams" },
+    { "path": "mizchi/wasi/gen/interface/wasi/io/error", "alias": "error" },
+    { "path": "mizchi/wasi/gen/interface/wasi/clocks/wall-clock", "alias": "wall_clock" }
+  ]
+}

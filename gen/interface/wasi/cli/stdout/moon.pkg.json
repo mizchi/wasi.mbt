@@ -1,0 +1,6 @@
+{
+  "import": [
+    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
+    { "path": "mizchi/wasi/gen/interface/wasi/io/streams", "alias": "streams" }
+  ]
+}

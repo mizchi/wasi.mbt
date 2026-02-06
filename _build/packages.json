@@ -1,0 +1,1596 @@
+{
+  "source_dir": "/Users/mz/ghq/github.com/mizchi/wasi.mbt",
+  "name": "mizchi/wasi",
+  "packages": [
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi",
+      "root": "mizchi/wasi",
+      "rel": "gen/cabi",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi/cabi.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "moonbitlang/core/encoding/utf8",
+          "alias": "utf8",
+          "fspath": "/Users/mz/.moon/lib/core/encoding/utf8"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/cabi/cabi.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/environment",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/environment",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/environment/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/environment/environment.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/exit",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/exit",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/exit/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/exit/exit.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stderr",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/stderr",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stderr/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/streams",
+          "alias": "streams",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/stderr/stderr.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stdin",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/stdin",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stdin/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/streams",
+          "alias": "streams",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/stdin/stdin.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stdout",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/stdout",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/stdout/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/streams",
+          "alias": "streams",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/stdout/stdout.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-input",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/terminal-input",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-input/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/terminal-input/terminal-input.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-output",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/terminal-output",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-output/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/terminal-output/terminal-output.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stderr",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/terminal-stderr",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stderr/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/cli/terminal-output",
+          "alias": "terminal_output",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-output"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/terminal-stderr/terminal-stderr.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stdin",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/terminal-stdin",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stdin/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/cli/terminal-input",
+          "alias": "terminal_input",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-input"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/terminal-stdin/terminal-stdin.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stdout",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/cli/terminal-stdout",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-stdout/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/cli/terminal-output",
+          "alias": "terminal_output",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/cli/terminal-output"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/cli/terminal-stdout/terminal-stdout.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/clocks/monotonic-clock",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/clocks/monotonic-clock",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/clocks/monotonic-clock/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/poll",
+          "alias": "poll",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/clocks/monotonic-clock/monotonic-clock.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/clocks/wall-clock",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/clocks/wall-clock",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/clocks/wall-clock/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/clocks/wall-clock/wall-clock.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/filesystem/preopens",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/filesystem/preopens",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/filesystem/preopens/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/filesystem/types",
+          "alias": "fs_types",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/filesystem/types"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/filesystem/preopens/preopens.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/filesystem/types",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/filesystem/types",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/filesystem/types/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/clocks/wall-clock",
+          "alias": "wall_clock",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/clocks/wall-clock"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/error",
+          "alias": "error",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/error"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/streams",
+          "alias": "streams",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/filesystem/types/types.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/error",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/io/error",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/error/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/io/error/error.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/io/poll",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/io/poll/poll.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/io/streams",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/error",
+          "alias": "error",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/error"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/poll",
+          "alias": "poll",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/io/streams/streams.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/insecure",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/random/insecure",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/insecure/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/random/insecure/insecure.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/insecure-seed",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/random/insecure-seed",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/insecure-seed/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/random/insecure-seed/insecure-seed.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/random",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/random/random",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/random/random/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/random/random/random.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/instance-network",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/instance-network",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/instance-network/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/instance-network/instance-network.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/ip-name-lookup",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/ip-name-lookup",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/ip-name-lookup/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/poll",
+          "alias": "poll",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/ip-name-lookup/ip-name-lookup.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/network",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/error",
+          "alias": "error",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/error"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/network/network.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/tcp",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/tcp",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/tcp/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/poll",
+          "alias": "poll",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/streams",
+          "alias": "streams",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/streams"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/tcp/tcp.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/tcp-create-socket",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/tcp-create-socket",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/tcp-create-socket/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/tcp",
+          "alias": "tcp",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/tcp"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/tcp-create-socket/tcp-create-socket.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/udp",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/udp",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/udp/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/io/poll",
+          "alias": "poll",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/io/poll"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/udp/udp.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/udp-create-socket",
+      "root": "mizchi/wasi",
+      "rel": "gen/interface/wasi/sockets/udp-create-socket",
+      "files": {
+        "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/udp-create-socket/import.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "mizchi/wasi/gen/cabi",
+          "alias": "cabi",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/cabi"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/network",
+          "alias": "network",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/network"
+        },
+        {
+          "path": "mizchi/wasi/gen/interface/wasi/sockets/udp",
+          "alias": "udp",
+          "fspath": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/gen/interface/wasi/sockets/udp"
+        },
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "wbtest-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "test-deps": [
+        {
+          "path": "moonbitlang/core/prelude",
+          "alias": "prelude",
+          "fspath": "/Users/mz/.moon/lib/core/prelude"
+        }
+      ],
+      "artifact": "/Users/mz/ghq/github.com/mizchi/wasi.mbt/_build/wasm-gc/release/check/gen/interface/wasi/sockets/udp-create-socket/udp-create-socket.mi"
+    }
+  ],
+  "deps": [],
+  "backend": "wasm-gc",
+  "opt_level": "release",
+  "source": "."
+}

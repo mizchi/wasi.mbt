@@ -1,0 +1,7 @@
+{
+  "import": [
+    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
+    { "path": "mizchi/wasi/gen/interface/wasi/io/error", "alias": "error" },
+    { "path": "mizchi/wasi/gen/interface/wasi/io/poll", "alias": "poll" }
+  ]
+}

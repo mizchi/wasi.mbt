@@ -1,0 +1,7 @@
+{
+  "import": [
+    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
+    { "path": "mizchi/wasi/gen/interface/wasi/sockets/udp", "alias": "udp" },
+    { "path": "mizchi/wasi/gen/interface/wasi/sockets/network", "alias": "network" }
+  ]
+}

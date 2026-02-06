@@ -1,0 +1,6 @@
+{
+  "import": [
+    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
+    { "path": "mizchi/wasi/gen/interface/wasi/cli/terminal-input", "alias": "terminal_input" }
+  ]
+}
