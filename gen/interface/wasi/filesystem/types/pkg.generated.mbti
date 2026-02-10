@@ -1,0 +1,231 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/filesystem/types"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/clocks/wall-clock",
+  "mizchi/wasi/gen/interface/wasi/io/error",
+  "mizchi/wasi/gen/interface/wasi/io/streams",
+}
+
+// Values
+pub let create : OpenFlags
+
+pub fn descriptor_advise(Descriptor, UInt64, UInt64, Advice) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_append_via_stream(Descriptor) -> Result[@streams.OutputStream, ErrorCode]
+
+pub fn descriptor_create_directory_at(Descriptor, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_get_flags(Descriptor) -> Result[DescriptorFlags, ErrorCode]
+
+pub fn descriptor_get_type(Descriptor) -> Result[DescriptorType, ErrorCode]
+
+pub fn descriptor_is_same_object(Descriptor, Descriptor) -> Bool
+
+pub fn descriptor_link_at(Descriptor, PathFlags, String, Descriptor, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_metadata_hash(Descriptor) -> Result[MetadataHashValue, ErrorCode]
+
+pub fn descriptor_metadata_hash_at(Descriptor, PathFlags, String) -> Result[MetadataHashValue, ErrorCode]
+
+pub fn descriptor_open_at(Descriptor, PathFlags, String, OpenFlags, DescriptorFlags) -> Result[Descriptor, ErrorCode]
+
+pub fn descriptor_read(Descriptor, UInt64, UInt64) -> Result[(Array[Byte], Bool), ErrorCode]
+
+pub fn descriptor_read_directory(Descriptor) -> Result[DirectoryEntryStream, ErrorCode]
+
+pub fn descriptor_read_via_stream(Descriptor, UInt64) -> Result[@streams.InputStream, ErrorCode]
+
+pub fn descriptor_readlink_at(Descriptor, String) -> Result[String, ErrorCode]
+
+pub fn descriptor_remove_directory_at(Descriptor, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_rename_at(Descriptor, String, Descriptor, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_set_size(Descriptor, UInt64) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_set_times(Descriptor, NewTimestamp, NewTimestamp) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_set_times_at(Descriptor, PathFlags, String, NewTimestamp, NewTimestamp) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_stat(Descriptor) -> Result[DescriptorStat, ErrorCode]
+
+pub fn descriptor_stat_at(Descriptor, PathFlags, String) -> Result[DescriptorStat, ErrorCode]
+
+pub fn descriptor_symlink_at(Descriptor, String, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_sync(Descriptor) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_sync_data(Descriptor) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_unlink_file_at(Descriptor, String) -> Result[Unit, ErrorCode]
+
+pub fn descriptor_write(Descriptor, Array[Byte], UInt64) -> Result[UInt64, ErrorCode]
+
+pub fn descriptor_write_via_stream(Descriptor, UInt64) -> Result[@streams.OutputStream, ErrorCode]
+
+pub fn directory_entry_stream_read_directory_entry(DirectoryEntryStream) -> Result[DirectoryEntry?, ErrorCode]
+
+pub let exclusive : OpenFlags
+
+pub fn filesystem_error_code(@error.IoError) -> ErrorCode?
+
+pub let open_directory : OpenFlags
+
+pub let truncate : OpenFlags
+
+// Errors
+
+// Types and methods
+pub(all) enum Advice {
+  Normal
+  Sequential
+  Random
+  WillNeed
+  DontNeed
+  NoReuse
+}
+pub fn Advice::from_ordinal(Int) -> Self
+pub fn Advice::ordinal(Self) -> Int
+pub impl Eq for Advice
+pub impl Show for Advice
+
+pub(all) struct Descriptor(Int)
+#deprecated
+pub fn Descriptor::inner(Self) -> Int
+pub impl Eq for Descriptor
+pub impl Show for Descriptor
+
+pub(all) enum DescriptorFlags {
+  Read
+  Write
+  FileIntegritySync
+  DataIntegritySync
+  RequestedWriteSync
+  MutateDirectory
+  DescriptorFlagsBits(UInt)
+}
+pub fn DescriptorFlags::from_bits(Int) -> Self
+pub fn DescriptorFlags::to_bits(Self) -> Int
+pub impl Eq for DescriptorFlags
+pub impl Show for DescriptorFlags
+
+pub(all) struct DescriptorStat {
+  type_ : DescriptorType
+  link_count : UInt64
+  size : UInt64
+  data_access_timestamp : @wall-clock.Datetime?
+  data_modification_timestamp : @wall-clock.Datetime?
+  status_change_timestamp : @wall-clock.Datetime?
+}
+pub impl Eq for DescriptorStat
+pub impl Show for DescriptorStat
+
+pub(all) enum DescriptorType {
+  Unknown
+  BlockDevice
+  CharacterDevice
+  Directory
+  Fifo
+  SymbolicLink
+  RegularFile
+  Socket
+}
+pub fn DescriptorType::from_ordinal(Int) -> Self
+pub fn DescriptorType::ordinal(Self) -> Int
+pub impl Eq for DescriptorType
+pub impl Show for DescriptorType
+
+pub(all) struct DirectoryEntry {
+  type_ : DescriptorType
+  name : String
+}
+pub impl Eq for DirectoryEntry
+pub impl Show for DirectoryEntry
+
+pub(all) struct DirectoryEntryStream(Int)
+#deprecated
+pub fn DirectoryEntryStream::inner(Self) -> Int
+pub impl Eq for DirectoryEntryStream
+pub impl Show for DirectoryEntryStream
+
+pub(all) enum ErrorCode {
+  Access
+  WouldBlock
+  Already
+  BadDescriptor
+  Busy
+  Deadlock
+  Quota
+  Exist
+  FileTooLarge
+  IllegalByteSequence
+  InProgress
+  Interrupted
+  Invalid
+  Io
+  IsDirectory
+  Loop
+  TooManyLinks
+  MessageSize
+  NameTooLong
+  NoDevice
+  NoEntry
+  NoLock
+  InsufficientMemory
+  InsufficientSpace
+  NotDirectory
+  NotEmpty
+  NotRecoverable
+  Unsupported
+  NoTty
+  NoSuchDevice
+  Overflow
+  NotPermitted
+  Pipe
+  ReadOnly
+  InvalidSeek
+  TextFileBusy
+  CrossDevice
+}
+pub fn ErrorCode::from_ordinal(Int) -> Self
+pub fn ErrorCode::ordinal(Self) -> Int
+pub impl Eq for ErrorCode
+pub impl Show for ErrorCode
+
+pub(all) struct MetadataHashValue {
+  lower : UInt64
+  upper : UInt64
+}
+pub impl Eq for MetadataHashValue
+pub impl Show for MetadataHashValue
+
+pub(all) enum NewTimestamp {
+  NoChange
+  Now
+  Timestamp(@wall-clock.Datetime)
+}
+pub impl Eq for NewTimestamp
+pub impl Show for NewTimestamp
+
+pub(all) struct OpenFlags {
+  bits : UInt
+}
+pub fn OpenFlags::from_bits(Int) -> Self
+pub fn OpenFlags::to_bits(Self) -> Int
+pub impl Eq for OpenFlags
+pub impl Show for OpenFlags
+
+pub(all) enum PathFlags {
+  SymlinkFollow
+  PathFlagsBits(UInt)
+}
+pub fn PathFlags::from_bits(Int) -> Self
+pub fn PathFlags::to_bits(Self) -> Int
+pub impl Eq for PathFlags
+pub impl Show for PathFlags
+
+// Type aliases
+
+// Traits
+

@@ -133,10 +133,12 @@ pub(all) struct Ipv6SocketAddress {
 ///|
 pub(all) struct Network(Int) derive(Show, Eq)
 
-///| Low-level FFI import
+///|
+/// Low-level FFI import
 fn ffi_network_error_code(p0 : Int, retptr : Int) -> Int = "wasi:sockets/network@0.2.9" "network-error-code"
 
-///| High-level wrapper with canonical ABI conversion
+///|
+/// High-level wrapper with canonical ABI conversion
 pub fn network_error_code(err : @error.IoError) -> ErrorCode? {
   let retptr = @cabi.cabi_realloc(0, 0, 4, 8)
   let _ = ffi_network_error_code(err.0, retptr)
@@ -145,4 +147,3 @@ pub fn network_error_code(err : @error.IoError) -> ErrorCode? {
     _ => Some(ErrorCode::from_ordinal(@cabi.cabi_read_i32(retptr + 4)))
   }
 }
-

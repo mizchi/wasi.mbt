@@ -1,0 +1,14 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/random/insecure-seed"
+
+// Values
+pub fn insecure_seed() -> (UInt64, UInt64)
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+

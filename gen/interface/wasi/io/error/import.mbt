@@ -4,10 +4,12 @@
 ///|
 pub(all) struct IoError(Int) derive(Show, Eq)
 
-///| Low-level FFI import
+///|
+/// Low-level FFI import
 fn ffi_error_to_debug_string(p0 : Int, retptr : Int) -> Int = "wasi:io/error@0.2.9" "[method]error.to-debug-string"
 
-///| High-level wrapper with canonical ABI conversion
+///|
+/// High-level wrapper with canonical ABI conversion
 pub fn error_to_debug_string(handle : IoError) -> String {
   let retptr = @cabi.cabi_realloc(0, 0, 4, 8)
   let _ = ffi_error_to_debug_string(handle.0, retptr)

@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/cli/terminal-output"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct TerminalOutput(Int)
+#deprecated
+pub fn TerminalOutput::inner(Self) -> Int
+pub impl Eq for TerminalOutput
+pub impl Show for TerminalOutput
+
+// Type aliases
+
+// Traits
+

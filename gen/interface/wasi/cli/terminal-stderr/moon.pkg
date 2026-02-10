@@ -1,0 +1,4 @@
+import {
+  "mizchi/wasi/gen/cabi" @cabi,
+  "mizchi/wasi/gen/interface/wasi/cli/terminal-output" @terminal_output,
+}

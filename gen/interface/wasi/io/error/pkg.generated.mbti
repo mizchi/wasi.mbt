@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/io/error"
+
+// Values
+pub fn error_to_debug_string(IoError) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct IoError(Int)
+#deprecated
+pub fn IoError::inner(Self) -> Int
+pub impl Eq for IoError
+pub impl Show for IoError
+
+// Type aliases
+
+// Traits
+

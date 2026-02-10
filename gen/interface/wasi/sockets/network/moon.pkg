@@ -1,0 +1,4 @@
+import {
+  "mizchi/wasi/gen/cabi" @cabi,
+  "mizchi/wasi/gen/interface/wasi/io/error" @error,
+}

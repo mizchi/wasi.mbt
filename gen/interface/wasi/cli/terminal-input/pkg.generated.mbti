@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/cli/terminal-input"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct TerminalInput(Int)
+#deprecated
+pub fn TerminalInput::inner(Self) -> Int
+pub impl Eq for TerminalInput
+pub impl Show for TerminalInput
+
+// Type aliases
+
+// Traits
+

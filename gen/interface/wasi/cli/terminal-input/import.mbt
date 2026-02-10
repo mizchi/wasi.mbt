@@ -3,4 +3,3 @@
 
 ///|
 pub(all) struct TerminalInput(Int) derive(Show, Eq)
-

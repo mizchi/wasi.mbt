@@ -1,0 +1,6 @@
+import {
+  "mizchi/wasi/gen/cabi" @cabi,
+  "mizchi/wasi/gen/interface/wasi/io/streams" @streams,
+  "mizchi/wasi/gen/interface/wasi/io/error" @error,
+  "mizchi/wasi/gen/interface/wasi/clocks/wall-clock" @wall_clock,
+}

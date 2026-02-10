@@ -4,27 +4,33 @@
 ///|
 pub(all) struct Pollable(Int) derive(Show, Eq)
 
-///| Low-level FFI import
+///|
+/// Low-level FFI import
 fn ffi_pollable_block(p0 : Int) -> Unit = "wasi:io/poll@0.2.9" "[method]pollable.block"
 
-///| High-level wrapper with canonical ABI conversion
+///|
+/// High-level wrapper with canonical ABI conversion
 pub fn pollable_block(handle : Pollable) -> Unit {
   ffi_pollable_block(handle.0)
 }
 
-///| Low-level FFI import
+///|
+/// Low-level FFI import
 fn ffi_pollable_ready(p0 : Int) -> Int = "wasi:io/poll@0.2.9" "[method]pollable.ready"
 
-///| High-level wrapper with canonical ABI conversion
+///|
+/// High-level wrapper with canonical ABI conversion
 pub fn pollable_ready(handle : Pollable) -> Bool {
   let result = ffi_pollable_ready(handle.0)
   result != 0
 }
 
-///| Low-level FFI import
+///|
+/// Low-level FFI import
 fn ffi_poll(p0_ptr : Int, p0_len : Int, retptr : Int) -> Int = "wasi:io/poll@0.2.9" "poll"
 
-///| High-level wrapper with canonical ABI conversion
+///|
+/// High-level wrapper with canonical ABI conversion
 pub fn poll(pollables : Array[Pollable]) -> Array[UInt] {
   let p0_len = pollables.length()
   let p0_ptr = @cabi.cabi_realloc(0, 0, 4, p0_len * 4)
@@ -46,4 +52,3 @@ pub fn poll(pollables : Array[Pollable]) -> Array[UInt] {
   }
   result
 }
-

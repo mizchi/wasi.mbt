@@ -1,0 +1,3 @@
+import {
+  "mizchi/wasi/gen/cabi" @cabi,
+}
