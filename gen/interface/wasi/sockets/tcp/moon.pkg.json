@@ -1,8 +1,0 @@
-{
-  "import": [
-    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" },
-    { "path": "mizchi/wasi/gen/interface/wasi/sockets/network", "alias": "network" },
-    { "path": "mizchi/wasi/gen/interface/wasi/io/streams", "alias": "streams" },
-    { "path": "mizchi/wasi/gen/interface/wasi/io/poll", "alias": "poll" }
-  ]
-}

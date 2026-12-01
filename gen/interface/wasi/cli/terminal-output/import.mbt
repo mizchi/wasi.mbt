@@ -2,5 +2,5 @@
 // Import module: wasi:cli/terminal-output@0.2.9
 
 ///|
-pub(all) struct TerminalOutput(Int) derive(Show, Eq)
-
+#derive(Show, Eq)
+pub(all) struct TerminalOutput(Int32)

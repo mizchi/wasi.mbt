@@ -1,0 +1,4 @@
+import {
+  "mizchi/wasi/gen/cabi",
+  "mizchi/wasi/gen/interface/wasi/io/streams",
+}

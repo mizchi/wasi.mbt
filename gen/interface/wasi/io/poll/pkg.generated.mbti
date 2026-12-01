@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/io/poll"
+
+// Values
+pub fn poll(Array[Pollable]) -> Array[UInt32]
+
+pub fn pollable_block(Pollable) -> Unit
+
+pub fn pollable_ready(Pollable) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) struct Pollable(Int32)
+
+// Type aliases
+
+// Traits

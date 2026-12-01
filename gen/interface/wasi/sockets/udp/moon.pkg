@@ -1,0 +1,5 @@
+import {
+  "mizchi/wasi/gen/cabi",
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+}

@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/io/streams"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/io/error",
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+}
+
+// Values
+pub fn input_stream_blocking_read(InputStream, UInt64) -> Result[Array[Byte], StreamError]
+
+pub fn input_stream_blocking_skip(InputStream, UInt64) -> Result[UInt64, StreamError]
+
+pub fn input_stream_read(InputStream, UInt64) -> Result[Array[Byte], StreamError]
+
+pub fn input_stream_skip(InputStream, UInt64) -> Result[UInt64, StreamError]
+
+pub fn input_stream_subscribe(InputStream) -> @poll.Pollable
+
+pub fn output_stream_blocking_flush(OutputStream) -> Result[Unit, StreamError]
+
+pub fn output_stream_blocking_splice(OutputStream, InputStream, UInt64) -> Result[UInt64, StreamError]
+
+pub fn output_stream_blocking_write_and_flush(OutputStream, Array[Byte]) -> Result[Unit, StreamError]
+
+pub fn output_stream_blocking_write_zeroes_and_flush(OutputStream, UInt64) -> Result[Unit, StreamError]
+
+pub fn output_stream_check_write(OutputStream) -> Result[UInt64, StreamError]
+
+pub fn output_stream_flush(OutputStream) -> Result[Unit, StreamError]
+
+pub fn output_stream_splice(OutputStream, InputStream, UInt64) -> Result[UInt64, StreamError]
+
+pub fn output_stream_subscribe(OutputStream) -> @poll.Pollable
+
+pub fn output_stream_write(OutputStream, Array[Byte]) -> Result[Unit, StreamError]
+
+pub fn output_stream_write_zeroes(OutputStream, UInt64) -> Result[Unit, StreamError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) struct InputStream(Int32)
+
+#derive(Eq, Show)
+pub(all) struct OutputStream(Int32)
+
+#derive(Eq, Show)
+pub(all) enum StreamError {
+  LastOperationFailed(@error.IoError)
+  Closed
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/sockets/udp"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
+}
+
+// Values
+pub fn incoming_datagram_stream_receive(IncomingDatagramStream, UInt64) -> Result[Array[IncomingDatagram], @network.ErrorCode]
+
+pub fn incoming_datagram_stream_subscribe(IncomingDatagramStream) -> @poll.Pollable
+
+pub fn outgoing_datagram_stream_check_send(OutgoingDatagramStream) -> Result[UInt64, @network.ErrorCode]
+
+pub fn outgoing_datagram_stream_send(OutgoingDatagramStream, Array[OutgoingDatagram]) -> Result[UInt64, @network.ErrorCode]
+
+pub fn outgoing_datagram_stream_subscribe(OutgoingDatagramStream) -> @poll.Pollable
+
+pub fn udp_socket_address_family(UdpSocket) -> @network.IpAddressFamily
+
+pub fn udp_socket_finish_bind(UdpSocket) -> Result[Unit, @network.ErrorCode]
+
+pub fn udp_socket_local_address(UdpSocket) -> Result[@network.IpSocketAddress, @network.ErrorCode]
+
+pub fn udp_socket_receive_buffer_size(UdpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn udp_socket_remote_address(UdpSocket) -> Result[@network.IpSocketAddress, @network.ErrorCode]
+
+pub fn udp_socket_send_buffer_size(UdpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn udp_socket_set_receive_buffer_size(UdpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn udp_socket_set_send_buffer_size(UdpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn udp_socket_set_unicast_hop_limit(UdpSocket, Byte) -> Result[Unit, @network.ErrorCode]
+
+pub fn udp_socket_start_bind(UdpSocket, @network.Network, @network.IpSocketAddress) -> Result[Unit, @network.ErrorCode]
+
+pub fn udp_socket_stream(UdpSocket, @network.IpSocketAddress?) -> Result[(IncomingDatagramStream, OutgoingDatagramStream), @network.ErrorCode]
+
+pub fn udp_socket_subscribe(UdpSocket) -> @poll.Pollable
+
+pub fn udp_socket_unicast_hop_limit(UdpSocket) -> Result[Byte, @network.ErrorCode]
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) struct IncomingDatagram {
+  data : Array[Byte]
+  remote_address : @network.IpSocketAddress
+}
+
+#derive(Eq, Show)
+pub(all) struct IncomingDatagramStream(Int32)
+
+#derive(Eq, Show)
+pub(all) struct OutgoingDatagram {
+  data : Array[Byte]
+  remote_address : @network.IpSocketAddress?
+}
+
+#derive(Eq, Show)
+pub(all) struct OutgoingDatagramStream(Int32)
+
+#derive(Eq, Show)
+pub(all) struct UdpSocket(Int32)
+
+// Type aliases
+
+// Traits

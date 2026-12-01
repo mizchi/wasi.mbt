@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/sockets/network"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/io/error",
+}
+
+// Values
+pub fn network_error_code(@error.IoError) -> ErrorCode?
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) enum ErrorCode {
+  Unknown
+  AccessDenied
+  NotSupported
+  InvalidArgument
+  OutOfMemory
+  Timeout
+  ConcurrencyConflict
+  NotInProgress
+  WouldBlock
+  InvalidState
+  NewSocketLimit
+  AddressNotBindable
+  AddressInUse
+  RemoteUnreachable
+  ConnectionRefused
+  ConnectionReset
+  ConnectionAborted
+  DatagramTooLarge
+  NameUnresolvable
+  TemporaryResolverFailure
+  PermanentResolverFailure
+}
+pub fn ErrorCode::from_ordinal(Int32) -> Self
+pub fn ErrorCode::ordinal(Self) -> Int32
+
+#derive(Eq, Show)
+pub(all) enum IpAddress {
+  Ipv4((Byte, Byte, Byte, Byte))
+  Ipv6((UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32))
+}
+
+#derive(Eq, Show)
+pub(all) enum IpAddressFamily {
+  Ipv4
+  Ipv6
+}
+pub fn IpAddressFamily::from_ordinal(Int32) -> Self
+pub fn IpAddressFamily::ordinal(Self) -> Int32
+
+#derive(Eq, Show)
+pub(all) enum IpSocketAddress {
+  Ipv4(Ipv4SocketAddress)
+  Ipv6(Ipv6SocketAddress)
+}
+
+#derive(Eq, Show)
+pub(all) struct Ipv4SocketAddress {
+  port : UInt32
+  address : (Byte, Byte, Byte, Byte)
+}
+
+#derive(Eq, Show)
+pub(all) struct Ipv6SocketAddress {
+  port : UInt32
+  flow_info : UInt32
+  address : (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32)
+  scope_id : UInt32
+}
+
+#derive(Eq, Show)
+pub(all) struct Network(Int32)
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/sockets/tcp"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+  "mizchi/wasi/gen/interface/wasi/io/streams",
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
+}
+
+// Values
+pub fn tcp_socket_accept(TcpSocket) -> Result[(TcpSocket, @streams.InputStream, @streams.OutputStream), @network.ErrorCode]
+
+pub fn tcp_socket_address_family(TcpSocket) -> @network.IpAddressFamily
+
+pub fn tcp_socket_finish_bind(TcpSocket) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_finish_connect(TcpSocket) -> Result[(@streams.InputStream, @streams.OutputStream), @network.ErrorCode]
+
+pub fn tcp_socket_finish_listen(TcpSocket) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_hop_limit(TcpSocket) -> Result[Byte, @network.ErrorCode]
+
+pub fn tcp_socket_is_listening(TcpSocket) -> Bool
+
+pub fn tcp_socket_keep_alive_count(TcpSocket) -> Result[UInt32, @network.ErrorCode]
+
+pub fn tcp_socket_keep_alive_enabled(TcpSocket) -> Result[Bool, @network.ErrorCode]
+
+pub fn tcp_socket_keep_alive_idle_time(TcpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn tcp_socket_keep_alive_interval(TcpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn tcp_socket_local_address(TcpSocket) -> Result[@network.IpSocketAddress, @network.ErrorCode]
+
+pub fn tcp_socket_receive_buffer_size(TcpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn tcp_socket_remote_address(TcpSocket) -> Result[@network.IpSocketAddress, @network.ErrorCode]
+
+pub fn tcp_socket_send_buffer_size(TcpSocket) -> Result[UInt64, @network.ErrorCode]
+
+pub fn tcp_socket_set_hop_limit(TcpSocket, Byte) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_keep_alive_count(TcpSocket, UInt32) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_keep_alive_enabled(TcpSocket, Bool) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_keep_alive_idle_time(TcpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_keep_alive_interval(TcpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_listen_backlog_size(TcpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_receive_buffer_size(TcpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_set_send_buffer_size(TcpSocket, UInt64) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_shutdown(TcpSocket, ShutdownType) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_start_bind(TcpSocket, @network.Network, @network.IpSocketAddress) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_start_connect(TcpSocket, @network.Network, @network.IpSocketAddress) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_start_listen(TcpSocket) -> Result[Unit, @network.ErrorCode]
+
+pub fn tcp_socket_subscribe(TcpSocket) -> @poll.Pollable
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) enum ShutdownType {
+  Receive
+  Send
+  Both
+}
+pub fn ShutdownType::from_ordinal(Int32) -> Self
+pub fn ShutdownType::ordinal(Self) -> Int32
+
+#derive(Eq, Show)
+pub(all) struct TcpSocket(Int32)
+
+// Type aliases
+
+// Traits

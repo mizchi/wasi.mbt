@@ -1,5 +1,0 @@
-{
-  "import": [
-    { "path": "mizchi/wasi/gen/cabi", "alias": "cabi" }
-  ]
-}

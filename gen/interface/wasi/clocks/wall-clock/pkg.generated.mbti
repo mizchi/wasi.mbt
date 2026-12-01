@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/clocks/wall-clock"
+
+// Values
+pub fn now() -> Datetime
+
+pub fn resolution() -> Datetime
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) struct Datetime {
+  seconds : UInt64
+  nanoseconds : UInt32
+}
+
+// Type aliases
+
+// Traits

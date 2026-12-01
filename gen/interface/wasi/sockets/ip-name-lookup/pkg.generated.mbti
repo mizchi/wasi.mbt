@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/wasi/gen/interface/wasi/sockets/ip-name-lookup"
+
+import {
+  "mizchi/wasi/gen/interface/wasi/io/poll",
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
+}
+
+// Values
+pub fn resolve_address_stream_resolve_next_address(ResolveAddressStream) -> Result[@network.IpAddress?, @network.ErrorCode]
+
+pub fn resolve_address_stream_subscribe(ResolveAddressStream) -> @poll.Pollable
+
+pub fn resolve_addresses(@network.Network, String) -> Result[ResolveAddressStream, @network.ErrorCode]
+
+// Errors
+
+// Types and methods
+#derive(Eq, Show)
+pub(all) struct ResolveAddressStream(Int32)
+
+// Type aliases
+
+// Traits
