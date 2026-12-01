@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_stdout() -> Int = "wasi:cli/stdout@0.2.9" "get-stdout"
+fn ffi_get_stdout() -> Int32 = "wasi:cli/stdout@0.2.9" "get-stdout"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

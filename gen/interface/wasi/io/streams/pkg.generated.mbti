@@ -40,26 +40,18 @@ pub fn output_stream_write_zeroes(OutputStream, UInt64) -> Result[Unit, StreamEr
 // Errors
 
 // Types and methods
-pub(all) struct InputStream(Int)
-#deprecated
-pub fn InputStream::inner(Self) -> Int
-pub impl Eq for InputStream
-pub impl Show for InputStream
+#derive(Eq, Show)
+pub(all) struct InputStream(Int32)
 
-pub(all) struct OutputStream(Int)
-#deprecated
-pub fn OutputStream::inner(Self) -> Int
-pub impl Eq for OutputStream
-pub impl Show for OutputStream
+#derive(Eq, Show)
+pub(all) struct OutputStream(Int32)
 
+#derive(Eq, Show)
 pub(all) enum StreamError {
   LastOperationFailed(@error.IoError)
   Closed
 }
-pub impl Eq for StreamError
-pub impl Show for StreamError
 
 // Type aliases
 
 // Traits
-

@@ -9,14 +9,12 @@ pub fn resolution() -> Datetime
 // Errors
 
 // Types and methods
+#derive(Eq, Show)
 pub(all) struct Datetime {
   seconds : UInt64
-  nanoseconds : UInt
+  nanoseconds : UInt32
 }
-pub impl Eq for Datetime
-pub impl Show for Datetime
 
 // Type aliases
 
 // Traits
-

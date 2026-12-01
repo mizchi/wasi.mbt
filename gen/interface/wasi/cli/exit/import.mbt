@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_exit(p0 : Int) -> Unit = "wasi:cli/exit@0.2.9" "exit"
+fn ffi_exit(p0 : Int32) -> Unit = "wasi:cli/exit@0.2.9" "exit"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

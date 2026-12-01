@@ -31,7 +31,7 @@ pub fn resolution() -> Duration {
 
 ///|
 /// Low-level FFI import
-fn ffi_subscribe_duration(p0 : Int64) -> Int = "wasi:clocks/monotonic-clock@0.2.9" "subscribe-duration"
+fn ffi_subscribe_duration(p0 : Int64) -> Int32 = "wasi:clocks/monotonic-clock@0.2.9" "subscribe-duration"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -42,7 +42,7 @@ pub fn subscribe_duration(when : Duration) -> @poll.Pollable {
 
 ///|
 /// Low-level FFI import
-fn ffi_subscribe_instant(p0 : Int64) -> Int = "wasi:clocks/monotonic-clock@0.2.9" "subscribe-instant"
+fn ffi_subscribe_instant(p0 : Int64) -> Int32 = "wasi:clocks/monotonic-clock@0.2.9" "subscribe-instant"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

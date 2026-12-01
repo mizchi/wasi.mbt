@@ -2,20 +2,27 @@
 // Import module: wasi:io/streams@0.2.9
 
 ///|
-pub(all) struct InputStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct InputStream(Int32)
 
 ///|
-pub(all) struct OutputStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct OutputStream(Int32)
 
 ///|
+#derive(Show, Eq)
 pub(all) enum StreamError {
   LastOperationFailed(@error.IoError)
   Closed
-} derive(Show, Eq)
+}
 
 ///|
 /// Low-level FFI import
-fn ffi_input_stream_blocking_read(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]input-stream.blocking-read"
+fn ffi_input_stream_blocking_read(
+  p0 : Int32,
+  p1 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]input-stream.blocking-read"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -33,7 +40,7 @@ pub fn input_stream_blocking_read(
     0 => {
       let data_ptr = @cabi.cabi_read_i32(retptr + 4)
       let data_len = @cabi.cabi_read_i32(retptr + 8)
-      let bytes : Array[Byte] = Array::new(capacity=data_len)
+      let bytes : Array[Byte] = Array(capacity=data_len)
       for i in 0..<data_len {
         bytes.push(@cabi.cabi_read_u8(data_ptr + i))
       }
@@ -54,7 +61,11 @@ pub fn input_stream_blocking_read(
 
 ///|
 /// Low-level FFI import
-fn ffi_input_stream_blocking_skip(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]input-stream.blocking-skip"
+fn ffi_input_stream_blocking_skip(
+  p0 : Int32,
+  p1 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]input-stream.blocking-skip"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -85,7 +96,7 @@ pub fn input_stream_blocking_skip(
 
 ///|
 /// Low-level FFI import
-fn ffi_input_stream_read(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]input-stream.read"
+fn ffi_input_stream_read(p0 : Int32, p1 : Int64, retptr : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]input-stream.read"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -99,7 +110,7 @@ pub fn input_stream_read(
     0 => {
       let data_ptr = @cabi.cabi_read_i32(retptr + 4)
       let data_len = @cabi.cabi_read_i32(retptr + 8)
-      let bytes : Array[Byte] = Array::new(capacity=data_len)
+      let bytes : Array[Byte] = Array(capacity=data_len)
       for i in 0..<data_len {
         bytes.push(@cabi.cabi_read_u8(data_ptr + i))
       }
@@ -120,7 +131,7 @@ pub fn input_stream_read(
 
 ///|
 /// Low-level FFI import
-fn ffi_input_stream_skip(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]input-stream.skip"
+fn ffi_input_stream_skip(p0 : Int32, p1 : Int64, retptr : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]input-stream.skip"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -147,7 +158,7 @@ pub fn input_stream_skip(
 
 ///|
 /// Low-level FFI import
-fn ffi_input_stream_subscribe(p0 : Int) -> Int = "wasi:io/streams@0.2.9" "[method]input-stream.subscribe"
+fn ffi_input_stream_subscribe(p0 : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]input-stream.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -158,7 +169,7 @@ pub fn input_stream_subscribe(handle : InputStream) -> @poll.Pollable {
 
 ///|
 /// Low-level FFI import
-fn ffi_output_stream_blocking_flush(p0 : Int, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-flush"
+fn ffi_output_stream_blocking_flush(p0 : Int32, retptr : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-flush"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -185,11 +196,11 @@ pub fn output_stream_blocking_flush(
 ///|
 /// Low-level FFI import
 fn ffi_output_stream_blocking_splice(
-  p0 : Int,
-  p1 : Int,
+  p0 : Int32,
+  p1 : Int32,
   p2 : Int64,
-  retptr : Int,
-) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-splice"
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-splice"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -223,11 +234,11 @@ pub fn output_stream_blocking_splice(
 ///|
 /// Low-level FFI import
 fn ffi_output_stream_blocking_write_and_flush(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-write-and-flush"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-write-and-flush"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -266,10 +277,10 @@ pub fn output_stream_blocking_write_and_flush(
 ///|
 /// Low-level FFI import
 fn ffi_output_stream_blocking_write_zeroes_and_flush(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-write-zeroes-and-flush"
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.blocking-write-zeroes-and-flush"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -300,7 +311,7 @@ pub fn output_stream_blocking_write_zeroes_and_flush(
 
 ///|
 /// Low-level FFI import
-fn ffi_output_stream_check_write(p0 : Int, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.check-write"
+fn ffi_output_stream_check_write(p0 : Int32, retptr : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.check-write"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -326,7 +337,7 @@ pub fn output_stream_check_write(
 
 ///|
 /// Low-level FFI import
-fn ffi_output_stream_flush(p0 : Int, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.flush"
+fn ffi_output_stream_flush(p0 : Int32, retptr : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.flush"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -351,11 +362,11 @@ pub fn output_stream_flush(handle : OutputStream) -> Result[Unit, StreamError] {
 ///|
 /// Low-level FFI import
 fn ffi_output_stream_splice(
-  p0 : Int,
-  p1 : Int,
+  p0 : Int32,
+  p1 : Int32,
   p2 : Int64,
-  retptr : Int,
-) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.splice"
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.splice"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -388,7 +399,7 @@ pub fn output_stream_splice(
 
 ///|
 /// Low-level FFI import
-fn ffi_output_stream_subscribe(p0 : Int) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.subscribe"
+fn ffi_output_stream_subscribe(p0 : Int32) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -400,11 +411,11 @@ pub fn output_stream_subscribe(handle : OutputStream) -> @poll.Pollable {
 ///|
 /// Low-level FFI import
 fn ffi_output_stream_write(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.write"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.write"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -437,7 +448,11 @@ pub fn output_stream_write(
 
 ///|
 /// Low-level FFI import
-fn ffi_output_stream_write_zeroes(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:io/streams@0.2.9" "[method]output-stream.write-zeroes"
+fn ffi_output_stream_write_zeroes(
+  p0 : Int32,
+  p1 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:io/streams@0.2.9" "[method]output-stream.write-zeroes"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

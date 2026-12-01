@@ -15,4 +15,3 @@ pub fn get_terminal_stdin() -> @terminal-input.TerminalInput?
 // Type aliases
 
 // Traits
-

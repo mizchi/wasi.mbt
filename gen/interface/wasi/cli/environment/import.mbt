@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_arguments(retptr : Int) -> Int = "wasi:cli/environment@0.2.9" "get-arguments"
+fn ffi_get_arguments(retptr : Int32) -> Int32 = "wasi:cli/environment@0.2.9" "get-arguments"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -13,7 +13,7 @@ pub fn get_arguments() -> Array[String] {
   let result_ptr = @cabi.cabi_read_i32(retptr)
   let result_len = @cabi.cabi_read_i32(retptr + 4)
   let result : Array[String] = {
-    let arr : Array[String] = Array::new(capacity=result_len)
+    let arr : Array[String] = Array(capacity=result_len)
     for i = 0; i < result_len; i = i + 1 {
       let elem_ptr = result_ptr + i * 8
       arr.push(
@@ -30,7 +30,7 @@ pub fn get_arguments() -> Array[String] {
 
 ///|
 /// Low-level FFI import
-fn ffi_get_environment(retptr : Int) -> Int = "wasi:cli/environment@0.2.9" "get-environment"
+fn ffi_get_environment(retptr : Int32) -> Int32 = "wasi:cli/environment@0.2.9" "get-environment"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -40,7 +40,7 @@ pub fn get_environment() -> Array[(String, String)] {
   let result_ptr = @cabi.cabi_read_i32(retptr)
   let result_len = @cabi.cabi_read_i32(retptr + 4)
   let result : Array[(String, String)] = {
-    let arr : Array[(String, String)] = Array::new(capacity=result_len)
+    let arr : Array[(String, String)] = Array(capacity=result_len)
     for i = 0; i < result_len; i = i + 1 {
       let elem_ptr = result_ptr + i * 16
       arr.push(
@@ -63,7 +63,7 @@ pub fn get_environment() -> Array[(String, String)] {
 
 ///|
 /// Low-level FFI import
-fn ffi_initial_cwd(retptr : Int) -> Int = "wasi:cli/environment@0.2.9" "initial-cwd"
+fn ffi_initial_cwd(retptr : Int32) -> Int32 = "wasi:cli/environment@0.2.9" "initial-cwd"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

@@ -2,11 +2,12 @@
 // Import module: wasi:io/error@0.2.9
 
 ///|
-pub(all) struct IoError(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct IoError(Int32)
 
 ///|
 /// Low-level FFI import
-fn ffi_error_to_debug_string(p0 : Int, retptr : Int) -> Int = "wasi:io/error@0.2.9" "[method]error.to-debug-string"
+fn ffi_error_to_debug_string(p0 : Int32, retptr : Int32) -> Int32 = "wasi:io/error@0.2.9" "[method]error.to-debug-string"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

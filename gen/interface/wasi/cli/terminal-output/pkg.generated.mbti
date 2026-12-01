@@ -6,13 +6,9 @@ package "mizchi/wasi/gen/interface/wasi/cli/terminal-output"
 // Errors
 
 // Types and methods
-pub(all) struct TerminalOutput(Int)
-#deprecated
-pub fn TerminalOutput::inner(Self) -> Int
-pub impl Eq for TerminalOutput
-pub impl Show for TerminalOutput
+#derive(Eq, Show)
+pub(all) struct TerminalOutput(Int32)
 
 // Type aliases
 
 // Traits
-

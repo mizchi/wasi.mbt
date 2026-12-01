@@ -1,4 +1,4 @@
 import {
-  "mizchi/wasi/gen/cabi" @cabi,
+  "mizchi/wasi/gen/cabi",
   "mizchi/wasi/gen/interface/wasi/filesystem/types" @fs_types,
 }

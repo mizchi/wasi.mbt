@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_terminal_stdin(retptr : Int) -> Int = "wasi:cli/terminal-stdin@0.2.9" "get-terminal-stdin"
+fn ffi_get_terminal_stdin(retptr : Int32) -> Int32 = "wasi:cli/terminal-stdin@0.2.9" "get-terminal-stdin"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

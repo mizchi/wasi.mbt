@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_instance_network() -> Int = "wasi:sockets/instance-network@0.2.9" "instance-network"
+fn ffi_instance_network() -> Int32 = "wasi:sockets/instance-network@0.2.9" "instance-network"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

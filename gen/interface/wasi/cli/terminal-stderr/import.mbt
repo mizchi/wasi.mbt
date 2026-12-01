@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_terminal_stderr(retptr : Int) -> Int = "wasi:cli/terminal-stderr@0.2.9" "get-terminal-stderr"
+fn ffi_get_terminal_stderr(retptr : Int32) -> Int32 = "wasi:cli/terminal-stderr@0.2.9" "get-terminal-stderr"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

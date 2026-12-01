@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_insecure_random_bytes(p0 : Int64, retptr : Int) -> Int = "wasi:random/insecure@0.2.9" "get-insecure-random-bytes"
+fn ffi_get_insecure_random_bytes(p0 : Int64, retptr : Int32) -> Int32 = "wasi:random/insecure@0.2.9" "get-insecure-random-bytes"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -13,7 +13,7 @@ pub fn get_insecure_random_bytes(len : UInt64) -> Array[Byte] {
   let result_ptr = @cabi.cabi_read_i32(retptr)
   let result_len = @cabi.cabi_read_i32(retptr + 4)
   let result : Array[Byte] = {
-    let arr : Array[Byte] = Array::new(capacity=result_len)
+    let arr : Array[Byte] = Array(capacity=result_len)
     for i = 0; i < result_len; i = i + 1 {
       let elem_ptr = result_ptr + i * 1
       arr.push(@cabi.cabi_read_u8(elem_ptr))

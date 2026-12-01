@@ -46,39 +46,27 @@ pub fn udp_socket_unicast_hop_limit(UdpSocket) -> Result[Byte, @network.ErrorCod
 // Errors
 
 // Types and methods
+#derive(Eq, Show)
 pub(all) struct IncomingDatagram {
   data : Array[Byte]
   remote_address : @network.IpSocketAddress
 }
-pub impl Eq for IncomingDatagram
-pub impl Show for IncomingDatagram
 
-pub(all) struct IncomingDatagramStream(Int)
-#deprecated
-pub fn IncomingDatagramStream::inner(Self) -> Int
-pub impl Eq for IncomingDatagramStream
-pub impl Show for IncomingDatagramStream
+#derive(Eq, Show)
+pub(all) struct IncomingDatagramStream(Int32)
 
+#derive(Eq, Show)
 pub(all) struct OutgoingDatagram {
   data : Array[Byte]
   remote_address : @network.IpSocketAddress?
 }
-pub impl Eq for OutgoingDatagram
-pub impl Show for OutgoingDatagram
 
-pub(all) struct OutgoingDatagramStream(Int)
-#deprecated
-pub fn OutgoingDatagramStream::inner(Self) -> Int
-pub impl Eq for OutgoingDatagramStream
-pub impl Show for OutgoingDatagramStream
+#derive(Eq, Show)
+pub(all) struct OutgoingDatagramStream(Int32)
 
-pub(all) struct UdpSocket(Int)
-#deprecated
-pub fn UdpSocket::inner(Self) -> Int
-pub impl Eq for UdpSocket
-pub impl Show for UdpSocket
+#derive(Eq, Show)
+pub(all) struct UdpSocket(Int32)
 
 // Type aliases
 
 // Traits
-

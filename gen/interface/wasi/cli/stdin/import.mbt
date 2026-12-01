@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_stdin() -> Int = "wasi:cli/stdin@0.2.9" "get-stdin"
+fn ffi_get_stdin() -> Int32 = "wasi:cli/stdin@0.2.9" "get-stdin"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

@@ -11,6 +11,7 @@ type LinkCount = UInt64
 type Datetime = @wall_clock.Datetime
 
 ///|
+#derive(Show, Eq)
 pub(all) enum Advice {
   Normal
   Sequential
@@ -18,10 +19,10 @@ pub(all) enum Advice {
   WillNeed
   DontNeed
   NoReuse
-} derive(Show, Eq)
+}
 
 ///|
-pub fn Advice::from_ordinal(ord : Int) -> Advice {
+pub fn Advice::from_ordinal(ord : Int32) -> Advice {
   match ord {
     0 => Normal
     1 => Sequential
@@ -34,7 +35,7 @@ pub fn Advice::from_ordinal(ord : Int) -> Advice {
 }
 
 ///|
-pub fn Advice::ordinal(self : Advice) -> Int {
+pub fn Advice::ordinal(self : Advice) -> Int32 {
   match self {
     Normal => 0
     Sequential => 1
@@ -46,9 +47,11 @@ pub fn Advice::ordinal(self : Advice) -> Int {
 }
 
 ///|
-pub(all) struct Descriptor(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct Descriptor(Int32)
 
 ///|
+#derive(Show, Eq)
 pub(all) enum DescriptorFlags {
   Read
   Write
@@ -56,16 +59,16 @@ pub(all) enum DescriptorFlags {
   DataIntegritySync
   RequestedWriteSync
   MutateDirectory
-  DescriptorFlagsBits(UInt)
-} derive(Show, Eq)
+  DescriptorFlagsBits(UInt32)
+}
 
 ///|
-pub fn DescriptorFlags::from_bits(bits : Int) -> DescriptorFlags {
+pub fn DescriptorFlags::from_bits(bits : Int32) -> DescriptorFlags {
   DescriptorFlagsBits(bits.reinterpret_as_uint())
 }
 
 ///|
-pub fn DescriptorFlags::to_bits(self : DescriptorFlags) -> Int {
+pub fn DescriptorFlags::to_bits(self : DescriptorFlags) -> Int32 {
   match self {
     Read => 1
     Write => 2
@@ -78,6 +81,7 @@ pub fn DescriptorFlags::to_bits(self : DescriptorFlags) -> Int {
 }
 
 ///|
+#derive(Show, Eq)
 pub(all) struct DescriptorStat {
   type_ : DescriptorType
   link_count : LinkCount
@@ -85,9 +89,10 @@ pub(all) struct DescriptorStat {
   data_access_timestamp : Datetime?
   data_modification_timestamp : Datetime?
   status_change_timestamp : Datetime?
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Show, Eq)
 pub(all) enum DescriptorType {
   Unknown
   BlockDevice
@@ -97,10 +102,10 @@ pub(all) enum DescriptorType {
   SymbolicLink
   RegularFile
   Socket
-} derive(Show, Eq)
+}
 
 ///|
-pub fn DescriptorType::from_ordinal(ord : Int) -> DescriptorType {
+pub fn DescriptorType::from_ordinal(ord : Int32) -> DescriptorType {
   match ord {
     0 => Unknown
     1 => BlockDevice
@@ -115,7 +120,7 @@ pub fn DescriptorType::from_ordinal(ord : Int) -> DescriptorType {
 }
 
 ///|
-pub fn DescriptorType::ordinal(self : DescriptorType) -> Int {
+pub fn DescriptorType::ordinal(self : DescriptorType) -> Int32 {
   match self {
     Unknown => 0
     BlockDevice => 1
@@ -129,15 +134,18 @@ pub fn DescriptorType::ordinal(self : DescriptorType) -> Int {
 }
 
 ///|
+#derive(Show, Eq)
 pub(all) struct DirectoryEntry {
   type_ : DescriptorType
   name : String
-} derive(Show, Eq)
+}
 
 ///|
-pub(all) struct DirectoryEntryStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct DirectoryEntryStream(Int32)
 
 ///|
+#derive(Show, Eq)
 pub(all) enum ErrorCode {
   Access
   WouldBlock
@@ -176,10 +184,10 @@ pub(all) enum ErrorCode {
   InvalidSeek
   TextFileBusy
   CrossDevice
-} derive(Show, Eq)
+}
 
 ///|
-pub fn ErrorCode::from_ordinal(ord : Int) -> ErrorCode {
+pub fn ErrorCode::from_ordinal(ord : Int32) -> ErrorCode {
   match ord {
     0 => Access
     1 => WouldBlock
@@ -223,7 +231,7 @@ pub fn ErrorCode::from_ordinal(ord : Int) -> ErrorCode {
 }
 
 ///|
-pub fn ErrorCode::ordinal(self : ErrorCode) -> Int {
+pub fn ErrorCode::ordinal(self : ErrorCode) -> Int32 {
   match self {
     Access => 0
     WouldBlock => 1
@@ -266,58 +274,62 @@ pub fn ErrorCode::ordinal(self : ErrorCode) -> Int {
 }
 
 ///|
+#derive(Show, Eq)
 pub(all) struct MetadataHashValue {
   lower : UInt64
   upper : UInt64
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Show, Eq)
 pub(all) enum NewTimestamp {
   NoChange
   Now
   Timestamp(Datetime)
-} derive(Show, Eq)
-
-///|
-pub(all) struct OpenFlags {
-  bits : UInt
-} derive(Show, Eq)
-
-///|
-pub fn OpenFlags::from_bits(bits : Int) -> OpenFlags {
-  { bits: bits.reinterpret_as_uint() }
 }
 
 ///|
-pub fn OpenFlags::to_bits(self : OpenFlags) -> Int {
+#derive(Show, Eq)
+pub(all) struct OpenFlags {
+  bits : UInt32
+}
+
+///|
+pub fn OpenFlags::from_bits(bits : Int32) -> OpenFlags {
+  { bits: bits.reinterpret_as_uint(), }
+}
+
+///|
+pub fn OpenFlags::to_bits(self : OpenFlags) -> Int32 {
   self.bits.reinterpret_as_int()
 }
 
 ///|
-pub let create : OpenFlags = { bits: 1 }
+pub let create : OpenFlags = { bits: 1, }
 
 ///|
-pub let open_directory : OpenFlags = { bits: 2 }
+pub let open_directory : OpenFlags = { bits: 2, }
 
 ///|
-pub let exclusive : OpenFlags = { bits: 4 }
+pub let exclusive : OpenFlags = { bits: 4, }
 
 ///|
-pub let truncate : OpenFlags = { bits: 8 }
+pub let truncate : OpenFlags = { bits: 8, }
 
 ///|
+#derive(Show, Eq)
 pub(all) enum PathFlags {
   SymlinkFollow
-  PathFlagsBits(UInt)
-} derive(Show, Eq)
+  PathFlagsBits(UInt32)
+}
 
 ///|
-pub fn PathFlags::from_bits(bits : Int) -> PathFlags {
+pub fn PathFlags::from_bits(bits : Int32) -> PathFlags {
   PathFlagsBits(bits.reinterpret_as_uint())
 }
 
 ///|
-pub fn PathFlags::to_bits(self : PathFlags) -> Int {
+pub fn PathFlags::to_bits(self : PathFlags) -> Int32 {
   match self {
     SymlinkFollow => 1
     PathFlagsBits(bits) => bits.reinterpret_as_int()
@@ -327,12 +339,12 @@ pub fn PathFlags::to_bits(self : PathFlags) -> Int {
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_advise(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
   p2 : Int64,
-  p3 : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.advise"
+  p3 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.advise"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -358,7 +370,7 @@ pub fn descriptor_advise(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_append_via_stream(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.append-via-stream"
+fn ffi_descriptor_append_via_stream(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.append-via-stream"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -376,11 +388,11 @@ pub fn descriptor_append_via_stream(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_create_directory_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.create-directory-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.create-directory-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -399,7 +411,7 @@ pub fn descriptor_create_directory_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_get_flags(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.get-flags"
+fn ffi_descriptor_get_flags(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.get-flags"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -416,7 +428,7 @@ pub fn descriptor_get_flags(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_get_type(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.get-type"
+fn ffi_descriptor_get_type(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.get-type"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -433,7 +445,7 @@ pub fn descriptor_get_type(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_is_same_object(p0 : Int, p1 : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.is-same-object"
+fn ffi_descriptor_is_same_object(p0 : Int32, p1 : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.is-same-object"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -448,15 +460,15 @@ pub fn descriptor_is_same_object(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_link_at(
-  p0 : Int,
-  p1 : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  p3 : Int,
-  p4_ptr : Int,
-  p4_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.link-at"
+  p0 : Int32,
+  p1 : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  p3 : Int32,
+  p4_ptr : Int32,
+  p4_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.link-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -488,7 +500,7 @@ pub fn descriptor_link_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_metadata_hash(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.metadata-hash"
+fn ffi_descriptor_metadata_hash(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.metadata-hash"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -513,12 +525,12 @@ pub fn descriptor_metadata_hash(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_metadata_hash_at(
-  p0 : Int,
-  p1 : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.metadata-hash-at"
+  p0 : Int32,
+  p1 : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.metadata-hash-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -552,14 +564,14 @@ pub fn descriptor_metadata_hash_at(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_open_at(
-  p0 : Int,
-  p1 : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  p3 : Int,
-  p4 : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.open-at"
+  p0 : Int32,
+  p1 : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  p3 : Int32,
+  p4 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.open-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -589,7 +601,12 @@ pub fn descriptor_open_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_read(p0 : Int, p1 : Int64, p2 : Int64, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.read"
+fn ffi_descriptor_read(
+  p0 : Int32,
+  p1 : Int64,
+  p2 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.read"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -609,7 +626,7 @@ pub fn descriptor_read(
     0 => {
       let data_ptr = @cabi.cabi_read_i32(retptr + 4)
       let data_len = @cabi.cabi_read_i32(retptr + 8)
-      let bytes : Array[Byte] = Array::new(capacity=data_len)
+      let bytes : Array[Byte] = Array(capacity=data_len)
       for i in 0..<data_len {
         bytes.push(@cabi.cabi_read_u8(data_ptr + i))
       }
@@ -622,7 +639,7 @@ pub fn descriptor_read(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_read_directory(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.read-directory"
+fn ffi_descriptor_read_directory(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.read-directory"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -639,7 +656,11 @@ pub fn descriptor_read_directory(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_read_via_stream(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.read-via-stream"
+fn ffi_descriptor_read_via_stream(
+  p0 : Int32,
+  p1 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.read-via-stream"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -662,11 +683,11 @@ pub fn descriptor_read_via_stream(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_readlink_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.readlink-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.readlink-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -692,11 +713,11 @@ pub fn descriptor_readlink_at(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_remove_directory_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.remove-directory-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.remove-directory-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -716,14 +737,14 @@ pub fn descriptor_remove_directory_at(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_rename_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  p2 : Int,
-  p3_ptr : Int,
-  p3_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.rename-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  p2 : Int32,
+  p3_ptr : Int32,
+  p3_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.rename-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -753,7 +774,7 @@ pub fn descriptor_rename_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_set_size(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-size"
+fn ffi_descriptor_set_size(p0 : Int32, p1 : Int64, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -771,7 +792,12 @@ pub fn descriptor_set_size(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_set_times(p0 : Int, p1 : Int, p2 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-times"
+fn ffi_descriptor_set_times(
+  p0 : Int32,
+  p1 : Int32,
+  p2 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-times"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -805,14 +831,14 @@ pub fn descriptor_set_times(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_set_times_at(
-  p0 : Int,
-  p1 : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  p3 : Int,
-  p4 : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-times-at"
+  p0 : Int32,
+  p1 : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  p3 : Int32,
+  p4 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.set-times-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -856,7 +882,7 @@ pub fn descriptor_set_times_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_stat(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.stat"
+fn ffi_descriptor_stat(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.stat"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -885,12 +911,12 @@ pub fn descriptor_stat(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_stat_at(
-  p0 : Int,
-  p1 : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.stat-at"
+  p0 : Int32,
+  p1 : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.stat-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -928,13 +954,13 @@ pub fn descriptor_stat_at(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_symlink_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  p2_ptr : Int,
-  p2_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.symlink-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  p2_ptr : Int32,
+  p2_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.symlink-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -962,7 +988,7 @@ pub fn descriptor_symlink_at(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_sync(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.sync"
+fn ffi_descriptor_sync(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.sync"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -977,7 +1003,7 @@ pub fn descriptor_sync(handle : Descriptor) -> Result[Unit, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_sync_data(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.sync-data"
+fn ffi_descriptor_sync_data(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.sync-data"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -993,11 +1019,11 @@ pub fn descriptor_sync_data(handle : Descriptor) -> Result[Unit, ErrorCode] {
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_unlink_file_at(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.unlink-file-at"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.unlink-file-at"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -1017,12 +1043,12 @@ pub fn descriptor_unlink_file_at(
 ///|
 /// Low-level FFI import
 fn ffi_descriptor_write(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
   p2 : Int64,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.write"
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.write"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -1053,7 +1079,11 @@ pub fn descriptor_write(
 
 ///|
 /// Low-level FFI import
-fn ffi_descriptor_write_via_stream(p0 : Int, p1 : Int64, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "[method]descriptor.write-via-stream"
+fn ffi_descriptor_write_via_stream(
+  p0 : Int32,
+  p1 : Int64,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]descriptor.write-via-stream"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -1076,9 +1106,9 @@ pub fn descriptor_write_via_stream(
 ///|
 /// Low-level FFI import
 fn ffi_directory_entry_stream_read_directory_entry(
-  p0 : Int,
-  retptr : Int,
-) -> Int = "wasi:filesystem/types@0.2.9" "[method]directory-entry-stream.read-directory-entry"
+  p0 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:filesystem/types@0.2.9" "[method]directory-entry-stream.read-directory-entry"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -1100,7 +1130,7 @@ pub fn directory_entry_stream_read_directory_entry(
             @cabi.cabi_read_i32(retptr + 12),
             @cabi.cabi_read_i32(retptr + 16),
           )
-          let entry : DirectoryEntry = { type_: entry_type, name }
+          let entry : DirectoryEntry = { type_: entry_type, name, }
           Ok(Some(entry))
         }
       }
@@ -1111,7 +1141,7 @@ pub fn directory_entry_stream_read_directory_entry(
 
 ///|
 /// Low-level FFI import
-fn ffi_filesystem_error_code(p0 : Int, retptr : Int) -> Int = "wasi:filesystem/types@0.2.9" "filesystem-error-code"
+fn ffi_filesystem_error_code(p0 : Int32, retptr : Int32) -> Int32 = "wasi:filesystem/types@0.2.9" "filesystem-error-code"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

@@ -9,7 +9,7 @@ type ErrorCode = @network.ErrorCode
 
 ///|
 /// Low-level FFI import
-fn ffi_create_udp_socket(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp-create-socket@0.2.9" "create-udp-socket"
+fn ffi_create_udp_socket(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp-create-socket@0.2.9" "create-udp-socket"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

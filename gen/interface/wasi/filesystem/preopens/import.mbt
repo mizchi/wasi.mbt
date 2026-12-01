@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_directories(retptr : Int) -> Int = "wasi:filesystem/preopens@0.2.9" "get-directories"
+fn ffi_get_directories(retptr : Int32) -> Int32 = "wasi:filesystem/preopens@0.2.9" "get-directories"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

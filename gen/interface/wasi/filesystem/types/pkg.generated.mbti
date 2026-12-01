@@ -77,6 +77,7 @@ pub let truncate : OpenFlags
 // Errors
 
 // Types and methods
+#derive(Eq, Show)
 pub(all) enum Advice {
   Normal
   Sequential
@@ -85,17 +86,13 @@ pub(all) enum Advice {
   DontNeed
   NoReuse
 }
-pub fn Advice::from_ordinal(Int) -> Self
-pub fn Advice::ordinal(Self) -> Int
-pub impl Eq for Advice
-pub impl Show for Advice
+pub fn Advice::from_ordinal(Int32) -> Self
+pub fn Advice::ordinal(Self) -> Int32
 
-pub(all) struct Descriptor(Int)
-#deprecated
-pub fn Descriptor::inner(Self) -> Int
-pub impl Eq for Descriptor
-pub impl Show for Descriptor
+#derive(Eq, Show)
+pub(all) struct Descriptor(Int32)
 
+#derive(Eq, Show)
 pub(all) enum DescriptorFlags {
   Read
   Write
@@ -103,13 +100,12 @@ pub(all) enum DescriptorFlags {
   DataIntegritySync
   RequestedWriteSync
   MutateDirectory
-  DescriptorFlagsBits(UInt)
+  DescriptorFlagsBits(UInt32)
 }
-pub fn DescriptorFlags::from_bits(Int) -> Self
-pub fn DescriptorFlags::to_bits(Self) -> Int
-pub impl Eq for DescriptorFlags
-pub impl Show for DescriptorFlags
+pub fn DescriptorFlags::from_bits(Int32) -> Self
+pub fn DescriptorFlags::to_bits(Self) -> Int32
 
+#derive(Eq, Show)
 pub(all) struct DescriptorStat {
   type_ : DescriptorType
   link_count : UInt64
@@ -118,9 +114,8 @@ pub(all) struct DescriptorStat {
   data_modification_timestamp : @wall-clock.Datetime?
   status_change_timestamp : @wall-clock.Datetime?
 }
-pub impl Eq for DescriptorStat
-pub impl Show for DescriptorStat
 
+#derive(Eq, Show)
 pub(all) enum DescriptorType {
   Unknown
   BlockDevice
@@ -131,24 +126,19 @@ pub(all) enum DescriptorType {
   RegularFile
   Socket
 }
-pub fn DescriptorType::from_ordinal(Int) -> Self
-pub fn DescriptorType::ordinal(Self) -> Int
-pub impl Eq for DescriptorType
-pub impl Show for DescriptorType
+pub fn DescriptorType::from_ordinal(Int32) -> Self
+pub fn DescriptorType::ordinal(Self) -> Int32
 
+#derive(Eq, Show)
 pub(all) struct DirectoryEntry {
   type_ : DescriptorType
   name : String
 }
-pub impl Eq for DirectoryEntry
-pub impl Show for DirectoryEntry
 
-pub(all) struct DirectoryEntryStream(Int)
-#deprecated
-pub fn DirectoryEntryStream::inner(Self) -> Int
-pub impl Eq for DirectoryEntryStream
-pub impl Show for DirectoryEntryStream
+#derive(Eq, Show)
+pub(all) struct DirectoryEntryStream(Int32)
 
+#derive(Eq, Show)
 pub(all) enum ErrorCode {
   Access
   WouldBlock
@@ -188,44 +178,37 @@ pub(all) enum ErrorCode {
   TextFileBusy
   CrossDevice
 }
-pub fn ErrorCode::from_ordinal(Int) -> Self
-pub fn ErrorCode::ordinal(Self) -> Int
-pub impl Eq for ErrorCode
-pub impl Show for ErrorCode
+pub fn ErrorCode::from_ordinal(Int32) -> Self
+pub fn ErrorCode::ordinal(Self) -> Int32
 
+#derive(Eq, Show)
 pub(all) struct MetadataHashValue {
   lower : UInt64
   upper : UInt64
 }
-pub impl Eq for MetadataHashValue
-pub impl Show for MetadataHashValue
 
+#derive(Eq, Show)
 pub(all) enum NewTimestamp {
   NoChange
   Now
   Timestamp(@wall-clock.Datetime)
 }
-pub impl Eq for NewTimestamp
-pub impl Show for NewTimestamp
 
+#derive(Eq, Show)
 pub(all) struct OpenFlags {
-  bits : UInt
+  bits : UInt32
 }
-pub fn OpenFlags::from_bits(Int) -> Self
-pub fn OpenFlags::to_bits(Self) -> Int
-pub impl Eq for OpenFlags
-pub impl Show for OpenFlags
+pub fn OpenFlags::from_bits(Int32) -> Self
+pub fn OpenFlags::to_bits(Self) -> Int32
 
+#derive(Eq, Show)
 pub(all) enum PathFlags {
   SymlinkFollow
-  PathFlagsBits(UInt)
+  PathFlagsBits(UInt32)
 }
-pub fn PathFlags::from_bits(Int) -> Self
-pub fn PathFlags::to_bits(Self) -> Int
-pub impl Eq for PathFlags
-pub impl Show for PathFlags
+pub fn PathFlags::from_bits(Int32) -> Self
+pub fn PathFlags::to_bits(Self) -> Int32
 
 // Type aliases
 
 // Traits
-

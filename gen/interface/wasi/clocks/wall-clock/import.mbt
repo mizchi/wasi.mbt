@@ -2,14 +2,15 @@
 // Import module: wasi:clocks/wall-clock@0.2.9
 
 ///|
+#derive(Show, Eq)
 pub(all) struct Datetime {
   seconds : UInt64
-  nanoseconds : UInt
-} derive(Show, Eq)
+  nanoseconds : UInt32
+}
 
 ///|
 /// Low-level FFI import
-fn ffi_now(retptr : Int) -> Int = "wasi:clocks/wall-clock@0.2.9" "now"
+fn ffi_now(retptr : Int32) -> Int32 = "wasi:clocks/wall-clock@0.2.9" "now"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -25,7 +26,7 @@ pub fn now() -> Datetime {
 
 ///|
 /// Low-level FFI import
-fn ffi_resolution(retptr : Int) -> Int = "wasi:clocks/wall-clock@0.2.9" "resolution"
+fn ffi_resolution(retptr : Int32) -> Int32 = "wasi:clocks/wall-clock@0.2.9" "resolution"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

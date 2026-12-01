@@ -2,6 +2,7 @@
 // Import module: wasi:sockets/network@0.2.9
 
 ///|
+#derive(Show, Eq)
 pub(all) enum ErrorCode {
   Unknown
   AccessDenied
@@ -24,10 +25,10 @@ pub(all) enum ErrorCode {
   NameUnresolvable
   TemporaryResolverFailure
   PermanentResolverFailure
-} derive(Show, Eq)
+}
 
 ///|
-pub fn ErrorCode::from_ordinal(ord : Int) -> ErrorCode {
+pub fn ErrorCode::from_ordinal(ord : Int32) -> ErrorCode {
   match ord {
     0 => Unknown
     1 => AccessDenied
@@ -55,7 +56,7 @@ pub fn ErrorCode::from_ordinal(ord : Int) -> ErrorCode {
 }
 
 ///|
-pub fn ErrorCode::ordinal(self : ErrorCode) -> Int {
+pub fn ErrorCode::ordinal(self : ErrorCode) -> Int32 {
   match self {
     Unknown => 0
     AccessDenied => 1
@@ -82,19 +83,21 @@ pub fn ErrorCode::ordinal(self : ErrorCode) -> Int {
 }
 
 ///|
+#derive(Show, Eq)
 pub(all) enum IpAddress {
   Ipv4((Byte, Byte, Byte, Byte))
-  Ipv6((UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt))
-} derive(Show, Eq)
+  Ipv6((UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32))
+}
 
 ///|
+#derive(Show, Eq)
 pub(all) enum IpAddressFamily {
   Ipv4
   Ipv6
-} derive(Show, Eq)
+}
 
 ///|
-pub fn IpAddressFamily::from_ordinal(ord : Int) -> IpAddressFamily {
+pub fn IpAddressFamily::from_ordinal(ord : Int32) -> IpAddressFamily {
   match ord {
     0 => Ipv4
     1 => Ipv6
@@ -103,7 +106,7 @@ pub fn IpAddressFamily::from_ordinal(ord : Int) -> IpAddressFamily {
 }
 
 ///|
-pub fn IpAddressFamily::ordinal(self : IpAddressFamily) -> Int {
+pub fn IpAddressFamily::ordinal(self : IpAddressFamily) -> Int32 {
   match self {
     Ipv4 => 0
     Ipv6 => 1
@@ -111,31 +114,35 @@ pub fn IpAddressFamily::ordinal(self : IpAddressFamily) -> Int {
 }
 
 ///|
+#derive(Show, Eq)
 pub(all) enum IpSocketAddress {
   Ipv4(Ipv4SocketAddress)
   Ipv6(Ipv6SocketAddress)
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Show, Eq)
 pub(all) struct Ipv4SocketAddress {
-  port : UInt
+  port : UInt32
   address : (Byte, Byte, Byte, Byte)
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Show, Eq)
 pub(all) struct Ipv6SocketAddress {
-  port : UInt
-  flow_info : UInt
-  address : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt)
-  scope_id : UInt
-} derive(Show, Eq)
+  port : UInt32
+  flow_info : UInt32
+  address : (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32)
+  scope_id : UInt32
+}
 
 ///|
-pub(all) struct Network(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct Network(Int32)
 
 ///|
 /// Low-level FFI import
-fn ffi_network_error_code(p0 : Int, retptr : Int) -> Int = "wasi:sockets/network@0.2.9" "network-error-code"
+fn ffi_network_error_code(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/network@0.2.9" "network-error-code"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

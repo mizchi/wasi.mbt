@@ -8,14 +8,15 @@ type ErrorCode = @network.ErrorCode
 type IpAddress = @network.IpAddress
 
 ///|
-pub(all) struct ResolveAddressStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct ResolveAddressStream(Int32)
 
 ///|
 /// Low-level FFI import
 fn ffi_resolve_address_stream_resolve_next_address(
-  p0 : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/ip-name-lookup@0.2.9" "[method]resolve-address-stream.resolve-next-address"
+  p0 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/ip-name-lookup@0.2.9" "[method]resolve-address-stream.resolve-next-address"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -34,7 +35,7 @@ pub fn resolve_address_stream_resolve_next_address(
 
 ///|
 /// Low-level FFI import
-fn ffi_resolve_address_stream_subscribe(p0 : Int) -> Int = "wasi:sockets/ip-name-lookup@0.2.9" "[method]resolve-address-stream.subscribe"
+fn ffi_resolve_address_stream_subscribe(p0 : Int32) -> Int32 = "wasi:sockets/ip-name-lookup@0.2.9" "[method]resolve-address-stream.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -48,11 +49,11 @@ pub fn resolve_address_stream_subscribe(
 ///|
 /// Low-level FFI import
 fn ffi_resolve_addresses(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/ip-name-lookup@0.2.9" "resolve-addresses"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/ip-name-lookup@0.2.9" "resolve-addresses"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

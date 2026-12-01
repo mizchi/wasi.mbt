@@ -15,4 +15,3 @@ pub fn get_terminal_stderr() -> @terminal-output.TerminalOutput?
 // Type aliases
 
 // Traits
-

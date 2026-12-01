@@ -16,13 +16,9 @@ pub fn resolve_addresses(@network.Network, String) -> Result[ResolveAddressStrea
 // Errors
 
 // Types and methods
-pub(all) struct ResolveAddressStream(Int)
-#deprecated
-pub fn ResolveAddressStream::inner(Self) -> Int
-pub impl Eq for ResolveAddressStream
-pub impl Show for ResolveAddressStream
+#derive(Eq, Show)
+pub(all) struct ResolveAddressStream(Int32)
 
 // Type aliases
 
 // Traits
-

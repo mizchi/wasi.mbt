@@ -14,14 +14,15 @@ type IpSocketAddress = @network.IpSocketAddress
 type IpAddressFamily = @network.IpAddressFamily
 
 ///|
+#derive(Show, Eq)
 pub(all) enum ShutdownType {
   Receive
   Send
   Both
-} derive(Show, Eq)
+}
 
 ///|
-pub fn ShutdownType::from_ordinal(ord : Int) -> ShutdownType {
+pub fn ShutdownType::from_ordinal(ord : Int32) -> ShutdownType {
   match ord {
     0 => Receive
     1 => Send
@@ -31,7 +32,7 @@ pub fn ShutdownType::from_ordinal(ord : Int) -> ShutdownType {
 }
 
 ///|
-pub fn ShutdownType::ordinal(self : ShutdownType) -> Int {
+pub fn ShutdownType::ordinal(self : ShutdownType) -> Int32 {
   match self {
     Receive => 0
     Send => 1
@@ -40,11 +41,12 @@ pub fn ShutdownType::ordinal(self : ShutdownType) -> Int {
 }
 
 ///|
-pub(all) struct TcpSocket(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct TcpSocket(Int32)
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_accept(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.accept"
+fn ffi_tcp_socket_accept(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.accept"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -68,7 +70,7 @@ pub fn tcp_socket_accept(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_address_family(p0 : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.address-family"
+fn ffi_tcp_socket_address_family(p0 : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.address-family"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -79,7 +81,7 @@ pub fn tcp_socket_address_family(handle : TcpSocket) -> IpAddressFamily {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_finish_bind(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-bind"
+fn ffi_tcp_socket_finish_bind(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-bind"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -94,7 +96,7 @@ pub fn tcp_socket_finish_bind(handle : TcpSocket) -> Result[Unit, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_finish_connect(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-connect"
+fn ffi_tcp_socket_finish_connect(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-connect"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -117,7 +119,7 @@ pub fn tcp_socket_finish_connect(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_finish_listen(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-listen"
+fn ffi_tcp_socket_finish_listen(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.finish-listen"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -132,7 +134,7 @@ pub fn tcp_socket_finish_listen(handle : TcpSocket) -> Result[Unit, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_hop_limit(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.hop-limit"
+fn ffi_tcp_socket_hop_limit(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.hop-limit"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -147,7 +149,7 @@ pub fn tcp_socket_hop_limit(handle : TcpSocket) -> Result[Byte, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_is_listening(p0 : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.is-listening"
+fn ffi_tcp_socket_is_listening(p0 : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.is-listening"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -158,13 +160,13 @@ pub fn tcp_socket_is_listening(handle : TcpSocket) -> Bool {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_keep_alive_count(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-count"
+fn ffi_tcp_socket_keep_alive_count(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-count"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
 pub fn tcp_socket_keep_alive_count(
   handle : TcpSocket,
-) -> Result[UInt, ErrorCode] {
+) -> Result[UInt32, ErrorCode] {
   let retptr = @cabi.cabi_realloc(0, 0, 4, 8)
   let _ = ffi_tcp_socket_keep_alive_count(handle.0, retptr)
   match @cabi.cabi_read_i32(retptr) {
@@ -175,7 +177,7 @@ pub fn tcp_socket_keep_alive_count(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_keep_alive_enabled(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-enabled"
+fn ffi_tcp_socket_keep_alive_enabled(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-enabled"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -192,7 +194,7 @@ pub fn tcp_socket_keep_alive_enabled(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_keep_alive_idle_time(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-idle-time"
+fn ffi_tcp_socket_keep_alive_idle_time(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-idle-time"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -209,7 +211,7 @@ pub fn tcp_socket_keep_alive_idle_time(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_keep_alive_interval(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-interval"
+fn ffi_tcp_socket_keep_alive_interval(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.keep-alive-interval"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -226,7 +228,7 @@ pub fn tcp_socket_keep_alive_interval(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_local_address(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.local-address"
+fn ffi_tcp_socket_local_address(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.local-address"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -245,7 +247,7 @@ pub fn tcp_socket_local_address(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_receive_buffer_size(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.receive-buffer-size"
+fn ffi_tcp_socket_receive_buffer_size(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.receive-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -262,7 +264,7 @@ pub fn tcp_socket_receive_buffer_size(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_remote_address(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.remote-address"
+fn ffi_tcp_socket_remote_address(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.remote-address"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -281,7 +283,7 @@ pub fn tcp_socket_remote_address(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_send_buffer_size(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.send-buffer-size"
+fn ffi_tcp_socket_send_buffer_size(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.send-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -298,7 +300,11 @@ pub fn tcp_socket_send_buffer_size(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_set_hop_limit(p0 : Int, p1 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-hop-limit"
+fn ffi_tcp_socket_set_hop_limit(
+  p0 : Int32,
+  p1 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-hop-limit"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -316,13 +322,17 @@ pub fn tcp_socket_set_hop_limit(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_set_keep_alive_count(p0 : Int, p1 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-count"
+fn ffi_tcp_socket_set_keep_alive_count(
+  p0 : Int32,
+  p1 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-count"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
 pub fn tcp_socket_set_keep_alive_count(
   handle : TcpSocket,
-  value : UInt,
+  value : UInt32,
 ) -> Result[Unit, ErrorCode] {
   let retptr = @cabi.cabi_realloc(0, 0, 4, 8)
   let _ = ffi_tcp_socket_set_keep_alive_count(
@@ -339,10 +349,10 @@ pub fn tcp_socket_set_keep_alive_count(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_keep_alive_enabled(
-  p0 : Int,
-  p1 : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-enabled"
+  p0 : Int32,
+  p1 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-enabled"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -369,10 +379,10 @@ pub fn tcp_socket_set_keep_alive_enabled(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_keep_alive_idle_time(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-idle-time"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-idle-time"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -395,10 +405,10 @@ pub fn tcp_socket_set_keep_alive_idle_time(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_keep_alive_interval(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-interval"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-keep-alive-interval"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -421,10 +431,10 @@ pub fn tcp_socket_set_keep_alive_interval(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_listen_backlog_size(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-listen-backlog-size"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-listen-backlog-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -447,10 +457,10 @@ pub fn tcp_socket_set_listen_backlog_size(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_receive_buffer_size(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-receive-buffer-size"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-receive-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -473,10 +483,10 @@ pub fn tcp_socket_set_receive_buffer_size(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_set_send_buffer_size(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-send-buffer-size"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.set-send-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -498,7 +508,7 @@ pub fn tcp_socket_set_send_buffer_size(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_shutdown(p0 : Int, p1 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.shutdown"
+fn ffi_tcp_socket_shutdown(p0 : Int32, p1 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.shutdown"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -516,7 +526,12 @@ pub fn tcp_socket_shutdown(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_start_bind(p0 : Int, p1 : Int, p2 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-bind"
+fn ffi_tcp_socket_start_bind(
+  p0 : Int32,
+  p1 : Int32,
+  p2 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-bind"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -538,11 +553,11 @@ pub fn tcp_socket_start_bind(
 ///|
 /// Low-level FFI import
 fn ffi_tcp_socket_start_connect(
-  p0 : Int,
-  p1 : Int,
-  p2 : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-connect"
+  p0 : Int32,
+  p1 : Int32,
+  p2 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-connect"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -563,7 +578,7 @@ pub fn tcp_socket_start_connect(
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_start_listen(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-listen"
+fn ffi_tcp_socket_start_listen(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.start-listen"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -578,7 +593,7 @@ pub fn tcp_socket_start_listen(handle : TcpSocket) -> Result[Unit, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_tcp_socket_subscribe(p0 : Int) -> Int = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.subscribe"
+fn ffi_tcp_socket_subscribe(p0 : Int32) -> Int32 = "wasi:sockets/tcp@0.2.9" "[method]tcp-socket.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

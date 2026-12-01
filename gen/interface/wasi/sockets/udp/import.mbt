@@ -11,33 +11,38 @@ type IpSocketAddress = @network.IpSocketAddress
 type IpAddressFamily = @network.IpAddressFamily
 
 ///|
+#derive(Show, Eq)
 pub(all) struct IncomingDatagram {
   data : Array[Byte]
   remote_address : IpSocketAddress
-} derive(Show, Eq)
+}
 
 ///|
-pub(all) struct IncomingDatagramStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct IncomingDatagramStream(Int32)
 
 ///|
+#derive(Show, Eq)
 pub(all) struct OutgoingDatagram {
   data : Array[Byte]
   remote_address : IpSocketAddress?
-} derive(Show, Eq)
+}
 
 ///|
-pub(all) struct OutgoingDatagramStream(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct OutgoingDatagramStream(Int32)
 
 ///|
-pub(all) struct UdpSocket(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct UdpSocket(Int32)
 
 ///|
 /// Low-level FFI import
 fn ffi_incoming_datagram_stream_receive(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/udp@0.2.9" "[method]incoming-datagram-stream.receive"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]incoming-datagram-stream.receive"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -61,7 +66,7 @@ pub fn incoming_datagram_stream_receive(
 
 ///|
 /// Low-level FFI import
-fn ffi_incoming_datagram_stream_subscribe(p0 : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]incoming-datagram-stream.subscribe"
+fn ffi_incoming_datagram_stream_subscribe(p0 : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]incoming-datagram-stream.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -74,7 +79,7 @@ pub fn incoming_datagram_stream_subscribe(
 
 ///|
 /// Low-level FFI import
-fn ffi_outgoing_datagram_stream_check_send(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.check-send"
+fn ffi_outgoing_datagram_stream_check_send(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.check-send"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -92,11 +97,11 @@ pub fn outgoing_datagram_stream_check_send(
 ///|
 /// Low-level FFI import
 fn ffi_outgoing_datagram_stream_send(
-  p0 : Int,
-  p1_ptr : Int,
-  p1_len : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.send"
+  p0 : Int32,
+  p1_ptr : Int32,
+  p1_len : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.send"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -121,7 +126,7 @@ pub fn outgoing_datagram_stream_send(
 
 ///|
 /// Low-level FFI import
-fn ffi_outgoing_datagram_stream_subscribe(p0 : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.subscribe"
+fn ffi_outgoing_datagram_stream_subscribe(p0 : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]outgoing-datagram-stream.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -134,7 +139,7 @@ pub fn outgoing_datagram_stream_subscribe(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_address_family(p0 : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.address-family"
+fn ffi_udp_socket_address_family(p0 : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.address-family"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -145,7 +150,7 @@ pub fn udp_socket_address_family(handle : UdpSocket) -> IpAddressFamily {
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_finish_bind(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.finish-bind"
+fn ffi_udp_socket_finish_bind(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.finish-bind"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -160,7 +165,7 @@ pub fn udp_socket_finish_bind(handle : UdpSocket) -> Result[Unit, ErrorCode] {
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_local_address(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.local-address"
+fn ffi_udp_socket_local_address(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.local-address"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -179,7 +184,7 @@ pub fn udp_socket_local_address(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_receive_buffer_size(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.receive-buffer-size"
+fn ffi_udp_socket_receive_buffer_size(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.receive-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -196,7 +201,7 @@ pub fn udp_socket_receive_buffer_size(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_remote_address(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.remote-address"
+fn ffi_udp_socket_remote_address(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.remote-address"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -215,7 +220,7 @@ pub fn udp_socket_remote_address(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_send_buffer_size(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.send-buffer-size"
+fn ffi_udp_socket_send_buffer_size(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.send-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -233,10 +238,10 @@ pub fn udp_socket_send_buffer_size(
 ///|
 /// Low-level FFI import
 fn ffi_udp_socket_set_receive_buffer_size(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-receive-buffer-size"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-receive-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -259,10 +264,10 @@ pub fn udp_socket_set_receive_buffer_size(
 ///|
 /// Low-level FFI import
 fn ffi_udp_socket_set_send_buffer_size(
-  p0 : Int,
+  p0 : Int32,
   p1 : Int64,
-  retptr : Int,
-) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-send-buffer-size"
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-send-buffer-size"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -285,10 +290,10 @@ pub fn udp_socket_set_send_buffer_size(
 ///|
 /// Low-level FFI import
 fn ffi_udp_socket_set_unicast_hop_limit(
-  p0 : Int,
-  p1 : Int,
-  retptr : Int,
-) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-unicast-hop-limit"
+  p0 : Int32,
+  p1 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.set-unicast-hop-limit"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -306,7 +311,12 @@ pub fn udp_socket_set_unicast_hop_limit(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_start_bind(p0 : Int, p1 : Int, p2 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.start-bind"
+fn ffi_udp_socket_start_bind(
+  p0 : Int32,
+  p1 : Int32,
+  p2 : Int32,
+  retptr : Int32,
+) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.start-bind"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -327,7 +337,7 @@ pub fn udp_socket_start_bind(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_stream(p0 : Int, p1 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.stream"
+fn ffi_udp_socket_stream(p0 : Int32, p1 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.stream"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -357,7 +367,7 @@ pub fn udp_socket_stream(
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_subscribe(p0 : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.subscribe"
+fn ffi_udp_socket_subscribe(p0 : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.subscribe"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
@@ -368,7 +378,7 @@ pub fn udp_socket_subscribe(handle : UdpSocket) -> @poll.Pollable {
 
 ///|
 /// Low-level FFI import
-fn ffi_udp_socket_unicast_hop_limit(p0 : Int, retptr : Int) -> Int = "wasi:sockets/udp@0.2.9" "[method]udp-socket.unicast-hop-limit"
+fn ffi_udp_socket_unicast_hop_limit(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/udp@0.2.9" "[method]udp-socket.unicast-hop-limit"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

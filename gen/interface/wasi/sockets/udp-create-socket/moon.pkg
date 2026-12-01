@@ -1,5 +1,5 @@
 import {
-  "mizchi/wasi/gen/cabi" @cabi,
-  "mizchi/wasi/gen/interface/wasi/sockets/udp" @udp,
-  "mizchi/wasi/gen/interface/wasi/sockets/network" @network,
+  "mizchi/wasi/gen/cabi",
+  "mizchi/wasi/gen/interface/wasi/sockets/udp",
+  "mizchi/wasi/gen/interface/wasi/sockets/network",
 }

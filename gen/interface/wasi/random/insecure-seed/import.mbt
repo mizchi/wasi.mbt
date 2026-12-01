@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_insecure_seed(retptr : Int) -> Int = "wasi:random/insecure-seed@0.2.9" "insecure-seed"
+fn ffi_insecure_seed(retptr : Int32) -> Int32 = "wasi:random/insecure-seed@0.2.9" "insecure-seed"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

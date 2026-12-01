@@ -10,6 +10,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [wasm, wasm-gc]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,7 +24,17 @@ jobs:
       - name: Moon update
         run: moon update
       - name: Moon check
-        run: moon check
+        run: moon check --target ${{ matrix.target }}
+      - name: Build bindings
+        run: moon build --target ${{ matrix.target }} --release
+      - name: Validate the canonical ABI module
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=wasm-tools-1.238.1-x86_64-linux.tar.gz
+          curl -fsSLO "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.238.1/$archive"
+          echo "0d9f807c8d49ea632f253b07411468d42e669f1902dfb59ee52f5bba111aa7db  $archive" | sha256sum --check
+          tar -xzf "$archive"
+          "./${archive%.tar.gz}/wasm-tools" validate "$GITHUB_WORKSPACE/_build/${{ matrix.target }}/release/build/gen/cabi/cabi.wasm"
       - name: Moon info check
         run: |
           moon info
@@ -30,4 +44,4 @@ jobs:
           moon fmt
           git --no-pager diff --no-ext-diff --exit-code
       - name: Moon test
-        run: moon test
+        run: moon test --target ${{ matrix.target }}

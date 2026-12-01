@@ -3,7 +3,7 @@
 
 ///|
 /// Low-level FFI import
-fn ffi_get_stderr() -> Int = "wasi:cli/stderr@0.2.9" "get-stderr"
+fn ffi_get_stderr() -> Int32 = "wasi:cli/stderr@0.2.9" "get-stderr"
 
 ///|
 /// High-level wrapper with canonical ABI conversion

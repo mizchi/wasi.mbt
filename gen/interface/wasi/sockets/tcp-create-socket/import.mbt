@@ -9,7 +9,7 @@ type ErrorCode = @network.ErrorCode
 
 ///|
 /// Low-level FFI import
-fn ffi_create_tcp_socket(p0 : Int, retptr : Int) -> Int = "wasi:sockets/tcp-create-socket@0.2.9" "create-tcp-socket"
+fn ffi_create_tcp_socket(p0 : Int32, retptr : Int32) -> Int32 = "wasi:sockets/tcp-create-socket@0.2.9" "create-tcp-socket"
 
 ///|
 /// High-level wrapper with canonical ABI conversion
